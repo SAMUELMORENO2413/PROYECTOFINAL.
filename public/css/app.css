@@ -1,0 +1,602 @@
+/* =====================================================
+   ADIDAS TASK — DESIGN SYSTEM
+   Authentic · Iconic · High-Performance
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+    --black:        #000000;
+    --white:        #FFFFFF;
+    --adidas-blue:  #0065ad;
+    --gray-50:      #FAFAFA;
+    --gray-100:     #F5F5F5;
+    --gray-200:     #EEEEEE;
+    --gray-300:     #E5E5E5;
+    --gray-400:     #999999;
+    --gray-600:     #666666;
+    --gray-800:     #111111;
+    --nav-h:        72px;
+    --font-display: 'Montserrat', sans-serif;
+    --font-label:   'Roboto Condensed', sans-serif;
+    --font-body:    'Roboto', sans-serif;
+    --r-sm:         2px;
+    --r-md:         4px;
+    --r-lg:         8px;
+    --r-pill:       0px; /* Sharp corners for Adidas performance look */
+    --shadow-sm:    0 2px 4px rgba(0,0,0,0.08);
+    --shadow-md:    0 4px 12px rgba(0,0,0,0.12);
+    --shadow-lg:    0 12px 24px rgba(0,0,0,0.15);
+    --shadow-xl:    0 20px 40px rgba(0,0,0,0.2);
+    --transition:   all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmerMove {
+    0%   { left: -100%; }
+    100% { left: 150%; }
+}
+@keyframes progressLoad {
+    from { background-position: 0% 0%; }
+    to   { background-position: 200% 0%; }
+}
+
+/* ── Base ── */
+html { box-sizing: border-box; }
+*, *:before, *:after { box-sizing: inherit; }
+body {
+    font-family: var(--font-body);
+    min-height: 100vh;
+    background: var(--white); /* Adidas usually uses clean white or very light gray */
+    margin: 0;
+    color: var(--black);
+    -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--black); color: var(--white); }
+
+/* ─────────────────────────────────────────────────────
+   AUTH PAGES  (Login / Crear Cuenta / Reset)
+───────────────────────────────────────────────────── */
+.login,
+.crear-cuenta {
+    min-height: 100vh;
+    background-color: var(--white);
+    background-image: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('https://images.unsplash.com/photo-1511746315387-c4a76990fdce?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Giant Adidas Three Stripes watermark */
+.login::before,
+.crear-cuenta::before {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -5%;
+    width: 600px;
+    height: 1000px;
+    background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(0,0,0,0.03) 40px,
+        rgba(0,0,0,0.03) 80px
+    );
+    transform: rotate(15deg);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+/* Top black stripe */
+.login::after,
+.crear-cuenta::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 8px;
+    background: var(--black);
+}
+
+/* Auth wrapper */
+.contenedor-formulario {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Logo section */
+.contenedor-formulario h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 4rem;
+    letter-spacing: -2px;
+    color: var(--black);
+    text-align: center;
+    margin: 0 0 0.25rem;
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+.contenedor-formulario h1 span {
+    display: block;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+}
+.contenedor-formulario > p {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+    letter-spacing: 0.2px;
+    text-align: center;
+    margin: 1rem 0 0;
+}
+.contenedor-formulario > p a {
+    color: var(--black);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--black);
+    transition: var(--transition);
+}
+.contenedor-formulario > p a:hover { color: var(--adidas-blue); border-color: var(--adidas-blue); }
+
+/* Auth Card */
+.caja-login {
+    width: 100%;
+    max-width: 480px;
+    background: var(--white);
+    border: 2px solid var(--black);
+    border-radius: var(--r-md);
+    padding: 3rem;
+    margin-top: 2.5rem;
+    box-shadow: var(--shadow-xl);
+    animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Alerts */
+.alertas { width: 100%; max-width: 480px; }
+.alerta {
+    padding: 1rem 1.5rem;
+    border-radius: var(--r-sm);
+    font-family: var(--font-label);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    border: 2px solid;
+    animation: slideDown 0.4s ease both;
+}
+.alerta p { margin: 0; }
+.error {
+    background: #fff;
+    color: var(--black);
+    border-color: var(--black);
+    position: relative;
+}
+.error::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: repeating-linear-gradient(90deg, #000, #000 10px, #fff 10px, #fff 20px);
+}
+.correcto {
+    background: var(--adidas-blue);
+    color: var(--white);
+    border-color: var(--adidas-blue);
+}
+
+/* ─────────────────────────────────────────────────────
+   FORM FIELDS
+───────────────────────────────────────────────────── */
+.campo { display: flex; margin-bottom: 1.5rem; align-items: center; }
+.campo label {
+    flex: 0 0 100px;
+    text-align: right;
+    padding-right: 1.5rem;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--black);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.campo input[type="email"],
+.campo input[type="text"],
+.campo input[type="password"] {
+    flex: 1;
+    height: 3.2rem;
+    background: var(--white);
+    border: 2px solid var(--gray-300);
+    border-radius: var(--r-sm);
+    padding: 0 1rem;
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+.campo input::placeholder { color: var(--gray-400); }
+.campo input:focus {
+    outline: none;
+    border-color: var(--black);
+    box-shadow: 0 0 0 4px rgba(0,0,0,0.05);
+}
+
+.campo.acciones { justify-content: space-between; margin-top: 1rem; }
+.campo.acciones a {
+    color: var(--gray-600);
+    font-family: var(--font-label);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+.campo.acciones a:hover { color: var(--black); border-bottom: 2px solid var(--black); }
+.campo.enviar { justify-content: center; margin-top: 2rem; }
+
+/* ─────────────────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────────────────── */
+.boton {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--black);
+    border-radius: var(--r-pill);
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--black);
+    color: var(--white);
+    box-shadow: none;
+}
+.boton:hover {
+    background: var(--white);
+    color: var(--black);
+    transform: none;
+    box-shadow: inset 0 0 0 1px var(--black);
+}
+.boton:active { transform: scale(0.98); }
+
+/* Adidas 3 stripes on hover for buttons */
+.boton::before {
+    content: '';
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 30px;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, transparent, transparent 5px, rgba(255,255,255,0.1) 5px, rgba(255,255,255,0.1) 10px);
+    transition: 0.5s;
+}
+.boton:hover::before { left: 100%; }
+
+/* Secondary/Action variant */
+.boton.eliminar {
+    background: var(--white) !important;
+    color: var(--black) !important;
+    border-color: var(--black) !important;
+}
+.boton.eliminar:hover {
+    background: var(--black) !important;
+    color: var(--white) !important;
+}
+
+/* ─────────────────────────────────────────────────────
+   NAVIGATION BAR
+───────────────────────────────────────────────────── */
+.barra {
+    background: var(--white);
+    height: var(--nav-h);
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    border-bottom: 2px solid var(--black);
+    box-shadow: var(--shadow-sm);
+}
+.barra h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    color: var(--black);
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    line-height: 1;
+}
+.barra h1 em { color: var(--adidas-blue); font-style: normal; }
+.barra nav-actions { display: flex; align-items: center; gap: 1.5rem; }
+.barra a {
+    display: inline-block;
+    background: var(--black);
+    color: var(--white);
+    padding: 0.6rem 1.8rem;
+    border-radius: var(--r-pill);
+    text-decoration: none;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+.barra a:hover {
+    background: var(--white);
+    color: var(--black);
+    box-shadow: inset 0 0 0 2px var(--black);
+}
+
+/* ─────────────────────────────────────────────────────
+   LAYOUT — SIDEBAR + MAIN
+───────────────────────────────────────────────────── */
+.contenedor {
+    display: flex;
+    height: calc(100vh - var(--nav-h));
+}
+
+/* Sidebar */
+.contenedor-proyectos {
+    width: 300px;
+    flex-shrink: 0;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    position: relative;
+}
+/* Adidas 3 stripes in sidebar */
+.contenedor-proyectos::after {
+    content: '';
+    position: absolute;
+    bottom: 2rem;
+    left: 1.5rem;
+    width: 60px;
+    height: 12px;
+    background: repeating-linear-gradient(90deg, #fff, #fff 15px, transparent 15px, transparent 20px);
+    opacity: 0.2;
+}
+
+.panel { padding: 2rem 1.5rem; }
+.panel.crear-proyecto .boton {
+    width: 100%;
+    border-radius: var(--r-sm);
+    background: var(--white);
+    color: var(--black);
+    font-weight: 900;
+}
+.panel.crear-proyecto .boton:hover {
+    background: var(--adidas-blue);
+    color: var(--white);
+    border-color: var(--adidas-blue);
+}
+.panel h2 {
+    font-family: var(--font-label);
+    color: var(--gray-400);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Project list */
+.lista-proyectos { flex: 1; overflow-y: auto; padding: 0; }
+.lista-proyectos::-webkit-scrollbar { width: 4px;
+}
+.lista-proyectos::-webkit-scrollbar-track { background: transparent; }
+.lista-proyectos::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); }
+.lista-proyectos ul { list-style: none; padding: 0; margin: 0; }
+.lista-proyectos ul li a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: var(--gray-300);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-left: 4px solid transparent;
+    transition: var(--transition);
+}
+.lista-proyectos ul li a:hover {
+    color: var(--white);
+    background: rgba(255,255,255,0.05);
+    border-left-color: var(--white);
+    padding-left: 2rem;
+}
+
+/* Main content */
+.contenido-principal {
+    flex: 1;
+    padding: 4rem 5rem;
+    overflow-y: auto;
+    background: var(--white);
+}
+.contenido-principal::-webkit-scrollbar { width: 6px; }
+.contenido-principal::-webkit-scrollbar-track { background: transparent; }
+.contenido-principal::-webkit-scrollbar-thumb { background: var(--gray-300); }
+
+.contenido-principal h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 4.5rem;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    color: var(--black);
+    line-height: 0.85;
+    margin: 0 0 2.5rem;
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Adidas stripe indicator */
+.contenido-principal h1::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 8px;
+    background: var(--black);
+    margin-top: 1.5rem;
+}
+
+/* ─────────────────────────────────────────────────────
+   FORMS (task & project)
+───────────────────────────────────────────────────── */
+.agregar-tarea,
+form.agregar-proyecto {
+    background: var(--white);
+    border: 2px solid var(--black);
+    border-radius: var(--r-sm);
+    padding: 3rem;
+    max-width: 800px;
+    width: 100%;
+    margin: 0;
+    box-shadow: var(--shadow-md);
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.agregar-tarea:hover, form.agregar-proyecto:hover { box-shadow: var(--shadow-lg); }
+.agregar-tarea label, form.agregar-proyecto label {
+    display: block;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 0.75rem;
+}
+
+/* ─────────────────────────────────────────────────────
+   TASK LIST
+───────────────────────────────────────────────────── */
+.listado-pendientes {
+    background: var(--white);
+    border: 2px solid var(--black);
+    border-radius: var(--r-sm);
+    max-width: 800px;
+    width: 100%;
+    margin: 3rem 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+.listado-pendientes ul li {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.listado-pendientes p {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--black);
+    font-family: var(--font-label);
+}
+
+/* ─────────────────────────────────────────────────────
+   PROGRESS BAR
+───────────────────────────────────────────────────── */
+.avance {
+    max-width: 800px;
+    margin: 0 0 3rem;
+}
+.avance h2 {
+    font-family: var(--font-label);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--black);
+    margin: 0 0 1rem;
+}
+.barra-avance {
+    height: 12px;
+    background: var(--gray-200);
+    border-radius: 0;
+    max-width: 800px;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--black);
+}
+.porcentaje {
+    height: 100%;
+    background: var(--black);
+    width: 0%;
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+}
+/* Three stripes pattern on progress bar */
+.porcentaje::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 30px; height: 100%;
+    background: repeating-linear-gradient(90deg, #fff, #fff 4px, transparent 4px, transparent 8px);
+    opacity: 0.3;
+}
+
+/* ─────────────────────────────────────────────────────
+   ACTIONS ROW
+───────────────────────────────────────────────────── */
+.contenedor-acciones {
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ─────────────────────────────────────────────────────
+   SCROLLBARS
+───────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
